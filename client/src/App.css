@@ -1,7 +1,227 @@
-.App {
+.app-layout {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(14, 116, 144, 0.18), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(30, 64, 175, 0.14), transparent 50%),
+    #f7fafc;
+  padding: 20px;
+}
+
+.app-main {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(14, 116, 144, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 20px 45px rgba(2, 8, 23, 0.15);
+  padding: 18px;
+}
+
+.wordle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-word-group {
   display: flex;
   flex-direction: column;
+  gap: 4px;
+}
+
+.custom-word-modal-input {
+  width: 100%;
+}
+
+.custom-word-feedback {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.custom-word-feedback-info {
+  color: #64748b;
+}
+
+.custom-word-feedback-warning {
+  color: #d97706;
+}
+
+.custom-word-feedback-error {
+  color: #dc2626;
+}
+
+.custom-word-feedback-success {
+  color: #16a34a;
+}
+
+.wordle-title.ant-typography {
+  margin: 0;
+  letter-spacing: 0.6px;
+}
+
+.status-banner {
+  margin-top: 14px;
+  margin-bottom: 16px;
+}
+
+.board-wrapper {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.board-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tile {
+  width: 58px;
+  height: 58px;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  font-size: 30px;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
   background-color: #ffffff;
+  color: #0f172a;
+}
+
+.tile-active {
+  border-color: #0e7490;
+  transform: translateY(-1px);
+}
+
+.tile-focused {
+  border-color: #0369a1;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.2);
+}
+
+.tile-correct {
+  border-color: #2f855a;
+  background-color: #48bb78;
+  color: #ffffff;
+}
+
+.tile-present {
+  border-color: #b7791f;
+  background-color: #d69e2e;
+  color: #ffffff;
+}
+
+.tile-absent {
+  border-color: #475569;
+  background-color: #64748b;
+  color: #ffffff;
+}
+
+.tile-empty {
+  background-color: #ffffff;
+}
+
+.keyboard-wrapper {
+  display: grid;
+  gap: 8px;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.keyboard-key.ant-btn {
+  min-width: 42px;
+  height: 48px;
+  padding-inline: 12px;
+  border: 0;
+  background-color: #e2e8f0;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.keyboard-key-action.ant-btn {
+  min-width: 72px;
+}
+
+.keyboard-key-correct.ant-btn {
+  background-color: #48bb78;
+  color: #ffffff;
+}
+
+.keyboard-key-present.ant-btn {
+  background-color: #d69e2e;
+  color: #ffffff;
+}
+
+.keyboard-key-absent.ant-btn {
+  background-color: #64748b;
+  color: #ffffff;
+}
+
+.loading-state {
+  min-height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .app-layout {
+    padding: 12px;
+  }
+
+  .app-main {
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .wordle-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .custom-word-group {
+    width: 100%;
+  }
+
+  .custom-word-modal-input {
+    width: 100%;
+  }
+
+  .tile {
+    width: 50px;
+    height: 50px;
+    font-size: 24px;
+  }
+
+  .keyboard-key.ant-btn {
+    min-width: 30px;
+    padding-inline: 8px;
+    height: 44px;
+    font-size: 12px;
+  }
+
+  .keyboard-key-action.ant-btn {
+    min-width: 54px;
+  }
 }

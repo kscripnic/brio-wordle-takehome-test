@@ -1,0 +1,6 @@
+aws_region    = "us-east-1"
+project_name  = "brio-wordle"
+environment   = "prod"
+
+# For production, replace * with your real frontend domain.
+cors_allowed_origins = ["*"]

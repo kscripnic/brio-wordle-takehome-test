@@ -2,11 +2,23 @@
   "name": "wordle-takehome-test",
   "version": "1.0.0",
   "description": "Wordle clone take-home test with React and Express",
-  "main": "server/index.js",
+  "main": "dist/server/index.js",
   "scripts": {
-    "start": "node server/index.js",
-    "dev": "node server/index.js",
+    "start": "tsx server/index.ts",
+    "dev": "tsx watch server/index.ts",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build:lambda": "esbuild server/lambda.ts --bundle --platform=node --target=node20 --format=cjs --outfile=dist/lambda/index.js",
+    "package:lambda": "npm run build:server && npm run build:lambda && cd dist/lambda && zip -r lambda.zip index.js",
+    "start:server:dist": "node dist/server/index.js",
+    "test:backend": "vitest run",
+    "test:client": "npm test --prefix client -- --watchAll=false --runInBand",
+    "test": "npm run test:backend && npm run test:client",
     "client": "cd client && npm start",
+    "build:client": "cd client && npm run build",
+    "localstack:up": "./scripts/localstack-up.sh",
+    "localstack:down": "./scripts/localstack-down.sh",
+    "tf:localstack:apply": "./scripts/tf-localstack-apply.sh",
+    "tf:localstack:destroy": "./scripts/tf-localstack-destroy.sh",
     "install-all": "npm install && cd client && npm install"
   },
   "keywords": [
@@ -18,8 +30,19 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
+    "@vendia/serverless-express": "^4.12.6",
     "cors": "^2.8.5",
     "dotenv": "^17.3.1",
     "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.152",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.1",
+    "esbuild": "^0.25.9",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
   }
 }

@@ -2,8 +2,18 @@
 node_modules/
 client/node_modules/
 
-# Production
+# Build artifacts
 client/build/
+dist/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+infrastructure/terraform/terraform.tfvars
+infrastructure/terraform/localstack_override.tf
+infrastructure/terraform/localstack.override.tf
 
 # Environment variables
 .env
@@ -17,8 +27,13 @@ client/.env.development.local
 client/.env.test.local
 client/.env.production.local
 
-# Misc
-.DS_Store
+# Test artifacts
+coverage/
+client/coverage/
+.vitest/
+
+# Local emulation
+tmp/localstack/
 
 # Logs
 npm-debug.log*
@@ -32,6 +47,5 @@ yarn-error.log*
 *.swo
 *~
 
-#lock file
-package-lock.json
-yarn.lock
+# OS files
+.DS_Store

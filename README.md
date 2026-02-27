@@ -10,6 +10,7 @@ Welcome to the Wordle coding challenge! This is a take-home project where you'll
 - [Installation](#installation)
 - [Viewing the Static Reference](#viewing-the-static-reference)
 - [Running the Application](#running-the-application)
+- [AWS IaC + CI/CD](#aws-iac--cicd)
 - [Your Task](#your-task)
 - [Submission](#submission)
 
@@ -192,6 +193,19 @@ REACT_APP_API_URL=http://localhost:8080
 ```
 
 Then run normally with `npm start` and `npm run client`.
+
+## AWS IaC + CI/CD
+
+This repository now includes AWS infrastructure and automation for:
+- Lambda
+- API Gateway HTTP API
+- S3 static hosting
+- Terraform IaC
+- GitHub Actions CI/CD
+
+See the full deployment and local-testing guide here:
+
+- [`docs/aws-iac-cicd.md`](docs/aws-iac-cicd.md)
 
 ## �📝 Your Task
 

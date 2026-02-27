@@ -1,0 +1,76 @@
+name: Deploy AWS
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+  TF_VAR_project_name: ${{ vars.PROJECT_NAME }}
+  TF_VAR_environment: ${{ vars.ENVIRONMENT }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install client dependencies
+        run: npm ci --prefix client
+
+      - name: Run tests
+        run: npm run test
+
+      - name: Build and package Lambda
+        run: npm run package:lambda
+
+      - name: Terraform init
+        run: terraform -chdir=infrastructure/terraform init
+
+      - name: Terraform apply
+        run: terraform -chdir=infrastructure/terraform apply -auto-approve
+
+      - name: Capture Terraform outputs
+        id: tf
+        run: |
+          API_URL=$(terraform -chdir=infrastructure/terraform output -raw api_base_url)
+          FRONTEND_BUCKET=$(terraform -chdir=infrastructure/terraform output -raw frontend_bucket_name)
+          echo "api_url=$API_URL" >> "$GITHUB_OUTPUT"
+          echo "frontend_bucket=$FRONTEND_BUCKET" >> "$GITHUB_OUTPUT"
+
+      - name: Build frontend with deployed API URL
+        run: REACT_APP_API_URL=${{ steps.tf.outputs.api_url }} npm run build --prefix client
+
+      - name: Upload frontend to S3
+        run: aws s3 sync client/build s3://${{ steps.tf.outputs.frontend_bucket }} --delete
+
+      - name: Print frontend URL
+        run: |
+          WEBSITE_URL=$(terraform -chdir=infrastructure/terraform output -raw frontend_website_url)
+          echo "Frontend deployed at: http://$WEBSITE_URL"
